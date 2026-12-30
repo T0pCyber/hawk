@@ -19,6 +19,7 @@
         - Domain activities
         - Application consents and credentials
         - Exchange Online administrative activities
+        - User authentication methods registered in Entra ID
 
         All collected data is stored in a structured format for analysis, with suspicious findings highlighted
         for investigation.
@@ -258,6 +259,12 @@
             Write-Output ""
             Out-LogFile "Running Get-HawkTenantEntraIDUser." -action
             Get-HawkTenantEntraIDUser
+        }
+
+        if ($PSCmdlet.ShouldProcess("Authentication Methods", "Get registered user authentication methods")) {
+            Write-Output ""
+            Out-LogFile "Running Get-HawkTenantAuthenticationMethod." -action
+            Get-HawkTenantAuthenticationMethod
         }
 
     }

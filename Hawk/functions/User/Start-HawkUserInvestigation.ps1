@@ -15,7 +15,7 @@
         Data collected includes:
         - User mailbox configuration and statistics
         - Inbox rules and email forwarding settings
-        - Authentication history and mailbox audit logs
+        - Authentication history, registered authentication methods, and mailbox audit logs
         - Administrative changes affecting the user
         - Message trace data and mobile device access
         - AutoReply configuration
@@ -185,6 +185,12 @@
 					Write-Output ""
 					Out-LogFile "Running Get-HawkUserEntraIDSignInLog." -Action
 					Get-HawkUserEntraIDSignInLog -UserPrincipalName $User
+				}
+
+				if ($PSCmdlet.ShouldProcess("Running Get-HawkTenantAuthenticationMethod for $User")) {
+					Write-Output ""
+					Out-LogFile "Running Get-HawkTenantAuthenticationMethod." -Action
+					Get-HawkTenantAuthenticationMethod -UserPrincipalName $User
 				}
 
 				if ($PSCmdlet.ShouldProcess("Running Get-HawkUserUALSignInLog for $User")) {

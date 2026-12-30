@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## Unreleased
+
+- Added Get-HawkTenantAuthenticationMethod to export a point-in-time snapshot of each user's currently registered authentication methods, including Temporary Access Passes (issue #214). Wired into Start-HawkTenantInvestigation and Start-HawkUserInvestigation. Requires UserAuthenticationMethod.Read.All.
+
 ## 2.0.0 (2021-01-05)
 
 - Initial Transmigrated Release with new owner
